@@ -4,6 +4,12 @@ Problem id: FORM-20277.
 
 ## 0. Summary
 
+**Update (after an internal referee pass).**
+* **(5, 5) is now a theorem.** A short hand proof shows that no 5-γt-critical graph of order Δ+5 with Δ = 5 and δ ≥ 2 exists (`preprint/main.pdf`, Theorem 5.3). The proof uses criticality at the two vertices of the size-2 class and three explicit total dominating sets of size 4. With this, k = 5 is settled completely: such a graph exists if and only if Δ ≥ 4 and Δ ≠ 5. Only (7, 7) remains an uncertified computer result.
+* **Correction on provenance.** G14 came from a SAT search (`preprint/anc/sat_search.py`, arguments `5 9`), not from the structured search. Its verification does not depend on either search.
+* **Pinpoint references.** Pinpoint references to Sohn et al. refer to arXiv:1001.0797v1. The published DAM version could not be consulted.
+
+
 **The literal question is already answered.** Mojdeh and Rad (Expo. Math. 25 (2007) 175–179) asked whether there is a 3-γt-critical graph of order Δ(G)+3 with Δ(G) odd. The answer is known:
 
 * Mojdeh–Rad: none for Δ = 3, 5 (with δ ≥ 2).
@@ -23,7 +29,7 @@ Nothing in this note is new for k = 3.
 * **Supporting results** for the other four cases, which Y. Wang and C. Wang (Graphs Combin. 32 (2016) 377–402) appear to treat:
   * (5, 7): exists, by an explicit graph G12 with a hand proof.
   * (7, 9): exists, by G12 ∘ C5 and by a second graph G16.
-  * (5, 5) and (7, 7): an exhaustive computer search under a reduction from Sohn et al. finds none. This is an uncertified computer result, not a theorem.
+  * (5, 5): none, by a hand proof (see the Update above). (7, 7): an exhaustive computer search under a reduction from Sohn et al. finds none. This is an uncertified computer result, not a theorem.
 
 All results are stated under the hypothesis δ(G) ≥ 2. §1 explains why that hypothesis is essential.
 

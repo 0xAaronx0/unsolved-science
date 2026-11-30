@@ -6,7 +6,7 @@
   "models_or_engines": [
     "unknown"
   ],
-  "summary": "Answers the open question negatively: for M = diag(2,5) and digits A = {(b,b) : 0 <= b <= 9}, all of the paper's hypotheses and the coordinate gcd condition hold, yet (A,M) is not a just touching covering system (lambda(H) = 3). Core is machine-checked in Lean 4.",
+  "summary": "Answers the open question negatively, for every diagonal M with k >= 2: the coordinate gcd condition is sufficient only for k = 1. Headline example M = diag(2,5), A = {(b,b) : 0 <= b <= 9}: all of the paper's hypotheses and the gcd condition hold, yet lambda(H) = 3; the finite core is machine-checked in Lean 4. Fibred digit sets give counterexamples with lambda(H) = g for every diagonal M (e.g. diag(2,3)), primitive ones included. Preprint (TeX + PDF) in artifacts/.../preprint/.",
   "date": "2026-11-30",
   "agent": "Claude Code",
   "proof_file": "artifacts/0xaaronx0-negative-answer/DeKoninckKatai.lean",

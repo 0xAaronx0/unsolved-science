@@ -2,6 +2,8 @@
 
 **Source.** J.-M. De Koninck and I. Kátai, *On an open question regarding generalized number systems in Euclidean spaces*, Annales Univ. Sci. Budapest., Sect. Comp. 52 (2021) 93–96, doi:10.71352/ac.52.093. We read the full text (four pages).
 
+**Update (after an internal referee pass).** The answer is negative for *every* diagonal $M$ with $k\ge 2$, not only for matrices that fail the escape condition (E) of §5. *Fibred digit sets* give this: pick $i$, an integer $g\ge 2$ coprime to $m_i$, a complete residue system $B\ni 0$ modulo $M'=\mathrm{diag}(m_l: l\ne i)$ with (GCD), and offsets $x_b\in m_i\mathbb Z$ with $x_0=0$ and $\gcd(g,x_b)=1$, and put $A=\{\iota(x_b+gj,\,b): b\in B,\ 0\le j<|m_i|\}$. Then $A$ is a complete residue system containing $0$ that satisfies (GCD), every fibre of $H$ over $H(B,M')$ is a translate of $g\cdot H(\{0,\dots,|m_i|-1\},m_i)$ (an interval of length $g$), and so $\lambda(H)=g\,\lambda(H(B,M'))\ge g$. Under (E) such $A$ are even primitive. Example: $M=\mathrm{diag}(2,3)$, $A=\{(0,0),(0,2),(0,4),(1,3),(1,5),(1,7)\}$ has $\lambda(H)=2$. Hence, for diagonal $M$ as in the paper, (GCD) is sufficient **if and only if $k=1$**. Full proofs: `preprint/main.pdf`, Theorem 1.2, Section 7 and Corollary 7.3. `preprint/verify.py` checks the fibred examples too. **§5's description of the escape case as open is superseded.** The diag(2,5) example and everything else below are unchanged.
+
 **Answer: No.** Take
 $$M=\mathrm{diag}(2,5),\qquad A=\{(b,b):\ 0\le b\le 9\}.$$
 This pair satisfies every hypothesis of the paper and the coordinate-gcd condition, but it is not a just touching covering system (JTCS). More precisely, $\lambda(H)=3$. Every point of $\mathbb R^2$ lies in at least three of the translates $H+n$, $n\in\mathbb Z^2$, and almost every point lies in exactly three.
@@ -274,7 +276,7 @@ These examples are kept in the script for comparison only. **They play no role i
 
 ---
 
-## 5. What remains open: the escape case
+## 5. The escape case (now settled negatively, see the Update at the top)
 
 Say $M=\mathrm{diag}(m_1,\dots,m_k)$ satisfies the **escape condition (E)** if no prime $p$ and indices $i\ne j$ satisfy $(\ast)$. Equivalently, for all $i\ne j$, every prime factor of $m_i-m_j$ divides both $m_i$ and $m_j$. For two coprime entries, (E) means $|m_1-m_2|=1$.
 
@@ -436,4 +438,4 @@ The other Part I examples are each certified exactly, as stated in §4:
   * The simplest instance is $M=\mathrm{diag}(2,5)$, $A=\{(b,b)\}$, with $\lambda(H)=3$ proved by hand.
   * Counterexamples exist for every diagonal $M$ under the paper's hypotheses that fails (E) (Theorem 4.1, Proposition 5.1). This includes every $k\ge3$ with pairwise coprime entries (Corollary 4.2).
 
-  An expert in self-affine tiles would likely find the counterexample easy once the question is phrased in Lagarias–Wang terms. The escape case (E), for example $\mathrm{diag}(2,3)$, remains open.
+  An expert in self-affine tiles would likely find the counterexample easy once the question is phrased in Lagarias–Wang terms. The escape case (E), for example $\mathrm{diag}(2,3)$, is settled negatively by the fibred digit sets of the Update.
