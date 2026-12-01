@@ -4,6 +4,22 @@ Problem id: FORM-20277.
 
 ## 0. Summary
 
+**Update 2: (7, 7) is now a theorem, so all six open cases are settled here.**
+* **New result.** A short hand proof shows that no 7-γt-critical graph of order 14 = Δ+7 with Δ = 7 and δ ≥ 2 exists. Full proof and checks are in `case77/solution77.md` (Theorem 1) and `case77/verify77.py` (stdlib, about 25 s, ALL CHECKS PASSED).
+* **How the proof works.**
+  * It uses the structure lemma of Sohn et al. (re-proved there) and criticality at the two vertices x_1, x_2 of the size-2 class.
+  * A minimum total dominating set of G − x_i that avoids N(x_i) has a trace A_i ⊆ N(v). A_i is "closed" at every vertex except x_i, and closedness is preserved under unions.
+  * This forces an explicit "good" set, and a good set is a 6-element total dominating set of G, which is a contradiction.
+  * The same argument re-proves k = 3 (Mojdeh–Rad) and k = 5 (preprint Theorem 5.3). Step 4 is where it uses k ≤ 7.
+* **Status of the six cases.** Together with §3–§5 and the (5, 5) proof, all six cases that Sohn et al. left open are now settled by proofs or explicit graphs.
+  * Graphs exist for (5, 7), (5, 9), (7, 9) and (7, 11).
+  * No graph exists for (5, 5) and (7, 7).
+  * So for k ∈ {5, 7} and δ ≥ 2, a k-γt-critical graph of order Δ+k exists **if and only if Δ ≥ k−1 and Δ ≠ k**. This was conditional in §7 below and is now unconditional.
+* **Odd k ≥ 9.** For every odd k ≥ 9 a graph with Δ = k exists (Sohn et al., arXiv v1 Theorem 14 and Corollary 15). So non-existence for Δ = k holds exactly for k ≤ 7. This is known; `case77/solution77.md` §5 also writes out the verification that Sohn et al. only sketch.
+* **Priority caveats.**
+  * The abstract of Wang–Wang (Graphs Combin. 32 (2016)) says it treats (7, 7), so non-existence for (7, 7) is probably known. What is new here is the short hand proof.
+  * A later PR (#3128, opened after this one) gives a Lean classification. It agrees with every case above and uses a different (5, 9) graph, which is not isomorphic to G14.
+
 **Update (after an internal referee pass).**
 * **(5, 5) is now a theorem.** A short hand proof shows that no 5-γt-critical graph of order Δ+5 with Δ = 5 and δ ≥ 2 exists (`preprint/main.pdf`, Theorem 5.3). The proof uses criticality at the two vertices of the size-2 class and three explicit total dominating sets of size 4. With this, k = 5 is settled completely: such a graph exists if and only if Δ ≥ 4 and Δ ≠ 5. Only (7, 7) remains an uncertified computer result.
 * **Correction on provenance.** G14 came from a SAT search (`preprint/anc/sat_search.py`, arguments `5 9`), not from the structured search. Its verification does not depend on either search.
@@ -257,7 +273,7 @@ The degrees are 7,4,3,4,4,4,4,3,3,3,2,3. The graph is connected.
 
 ## 6. The cases (5, 5) and (7, 7): uncertified computer searches
 
-These are **computer results, not theorems**. No proof certificate (for example DRAT/LRAT) was produced.
+These are **computer results, not theorems**. No proof certificate (for example DRAT/LRAT) was produced. Both cases are now also proved by hand (Update 2 in §0), so the searches below only corroborate.
 
 **Reduction** (Lemmas 5 and 9 of Sohn et al.; I re-checked their short proofs). Let G be k-γt-critical of order Δ+k with δ ≥ 2 and k odd, and let v have degree Δ.
 
@@ -306,10 +322,10 @@ All statements assume δ(G) ≥ 2.
 
 | (k, Δ) | order | status | basis |
 |---|---|---|---|
-| (5, 5) | 10 | none found | uncertified computer search (§6) |
+| (5, 5) | 10 | **none** | hand proof (preprint Theorem 5.3; also `case77/solution77.md` Theorem 1); searches of §6 agree |
 | (5, 7) | 12 | exists; unique up to isomorphism (computer) | G12, hand proof (§5) |
 | **(5, 9)** | **14** | **exists** | **G14, hand proof (Theorem 1)** |
-| (7, 7) | 14 | none found | uncertified computer search (§6) |
+| (7, 7) | 14 | **none** | hand proof (`case77/solution77.md` Theorem 1, Update 2); searches of §6 agree |
 | (7, 9) | 16 | exists | G12 ∘ C5 (Lemma A); G16 (direct check) |
 | (7, 11) | 18 | exists | G14 ∘ C5 (Corollary 2); also G12 ∘ H4 |
 
@@ -318,7 +334,7 @@ All statements assume δ(G) ≥ 2.
 * exists for every Δ ≥ k−1 with Δ ≠ k;
 * does not exist for Δ < k−1.
 
-**Conditional consequence.** *If the computer searches of §6 are correct*, then for k ∈ {5, 7}: such a graph exists if and only if Δ(G) ≥ k−1 and Δ(G) ≠ k. Without those searches, the case Δ = k is not settled by a proof here.
+**Complete answer (Update 2).** With the hand proofs for (5, 5) and (7, 7), the following holds for k ∈ {5, 7} without relying on any computer search: such a graph exists if and only if Δ(G) ≥ k−1 and Δ(G) ≠ k. (Earlier versions of this note stated this only conditionally on the searches of §6.)
 
 ## 8. Verification and how to reproduce
 
